@@ -1,0 +1,31 @@
+name: Package and test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+      - run: npm test
+      - run: npm run package
+      - run: node scripts/smoke.js dist/twk-*/twk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twk-${{ matrix.os }}
+          path: dist/twk-*.tar.gz
+          compression-level: 0
+          retention-days: 14
