@@ -7,7 +7,7 @@ import { repository } from '../git.js'
 
 process.env.GIT_CONFIG_GLOBAL = '/dev/null'
 for (const k of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_COMMON_DIR']) delete process.env[k]
-const tmp = mkdtempSync(join(tmpdir(),'twk-demo-'))
+const tmp = mkdtempSync(join(tmpdir(),'peek-demo-'))
 const root = join(tmp,'atlas')
 let cwd = root
 const now = Math.floor(Date.now()/1000)
@@ -121,13 +121,13 @@ async function build() {
   return sample
 }
 function offline(data) {
-  window.twkDemo = ({ op,tree,commit,snapshot,index,search,skip }) => {
+  window.peekDemo = ({ op,tree,commit,snapshot,index,search,skip }) => {
     if (op === 'trees') return data
     if (op === 'log') return data.logs[tree].filter(c => c.subject.toLowerCase().includes(search.toLowerCase())).slice(skip,skip+80)
     if (op === 'diff') return data.patches[snapshot][index]
     return data.files[commit || tree+'/'+op]
   }
-  window.twkDemo.now = data.now
+  window.peekDemo.now = data.now
 }
 try {
   const sample = await build()

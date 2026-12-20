@@ -8,7 +8,7 @@ import { parsePatch } from '../public/diff.js'
 import assert from 'node:assert/strict'
 
 const count = 20000
-const dir = realpathSync(mkdtempSync(join(tmpdir(),'twk-bench-')))
+const dir = realpathSync(mkdtempSync(join(tmpdir(),'peek-bench-')))
 const env = { ...process.env, GIT_CONFIG_GLOBAL:'/dev/null' }
 for (const k of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_COMMON_DIR']) delete env[k]
 const git = (...args) => execFileSync('git',args,{ cwd:dir, env, stdio:'pipe' })

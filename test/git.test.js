@@ -8,7 +8,7 @@ import { repository } from '../git.js'
 import { parsePatch, spans } from '../public/diff.js'
 
 async function fixture(t) {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(),'twk test-')))
+  const dir = realpathSync(mkdtempSync(join(tmpdir(),'peek test-')))
   t.after(() => rmSync(dir,{ recursive:true, force:true }))
   const env = { ...process.env, GIT_CONFIG_GLOBAL:'/dev/null' }
   for (const k of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_COMMON_DIR']) delete env[k]

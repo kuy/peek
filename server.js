@@ -26,7 +26,7 @@ export function handler(request, token) {
         const body = await readAsset(name)
         send(200, assets.get(req.url), body)
       } else if (req.method === 'POST' && req.url === '/api') {
-        if (req.headers['x-twk'] !== token) return deny()
+        if (req.headers['x-peek'] !== token) return deny()
         let body = ''
         req.setEncoding('utf8')
         for await (const chunk of req) {

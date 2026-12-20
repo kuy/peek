@@ -1,15 +1,15 @@
 {
-  "name": "twk",
-  "version": "0.3.0",
+  "name": "peek",
+  "version": "0.4.0",
   "description": "A lightweight, read-only Git worktree diff viewer",
   "type": "module",
   "private": true,
-  "bin": { "twk": "./twk.js" },
+  "bin": { "pk": "./pk.js" },
   "engines": { "node": ">=22" },
   "scripts": {
     "package": "node scripts/package.js",
     "build": "node scripts/build.js",
-    "start": "node twk.js",
+    "start": "node pk.js",
     "test": "node --test test/*.test.js",
     "demo": "node scripts/demo.js"
   }

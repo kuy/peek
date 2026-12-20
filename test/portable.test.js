@@ -12,14 +12,16 @@ import { build } from '../scripts/build.js'
 import { readAsset } from '../assets.js'
 
 test('standalone CLI loads its embedded UI and reads a repository in another directory',async t => {
-  const temp = mkdtempSync(join(tmpdir(),'twk portable-'))
+  const temp = mkdtempSync(join(tmpdir(),'peek portable-'))
   t.after(() => rmSync(temp,{recursive:true,force:true}))
-  const cli = join(temp,'downloads','twk.mjs')
+  const cli = join(temp,'downloads','pk.mjs')
   await build(cli)
   const bundle = readFileSync(cli,'utf8')
   assert.ok(!bundle.includes(process.cwd()))
   assert.ok(!bundle.includes('atlas/feat/retry'))
-  assert.match(execFileSync(process.execPath,[cli,'--help'],{cwd:temp,encoding:'utf8'}),/--no-open/)
+  const help = execFileSync(process.execPath,[cli,'--help'],{cwd:temp,encoding:'utf8'})
+  assert.match(help,/^peek /)
+  assert.match(help,/Usage: pk \[--no-open\]/)
   const dir = join(temp,'別の repo')
   mkdirSync(dir)
   const env = {...process.env,GIT_CONFIG_GLOBAL:'/dev/null'}
@@ -49,7 +51,7 @@ test('standalone CLI loads its embedded UI and reads a repository in another dir
   assert.ok(token)
   async function request(url,body) {
     const req = Object.assign(Readable.from(body ? [JSON.stringify(body)] : []),{
-      socket:{localPort:3456},headers:{host:'127.0.0.1:3456','x-twk':token},method:body?'POST':'GET',url
+      socket:{localPort:3456},headers:{host:'127.0.0.1:3456','x-peek':token},method:body?'POST':'GET',url
     })
     const res = Object.assign(new EventEmitter(),{
       setHeader(){},writeHead(code){this.code=code},end(data){this.data=data}
@@ -60,6 +62,7 @@ test('standalone CLI loads its embedded UI and reads a repository in another dir
   }
   const html = await request('/')
   assert.equal(html,await readAsset('/index.html'))
+  assert.ok(html.includes('<title>peek</title>'))
   assert.ok(!html.includes('logo.svg'))
   assert.ok(html.includes('id="openRepo"'))
   for (const path of ['/app.js','/diff.js','/style.css']) {

@@ -33,7 +33,7 @@ function typeIcon(name) {
 }
 const notice = (id, msg) => { $(id).innerHTML = '<div class="notice">'+escapeHTML(msg)+'</div>' }
 const active = (id, on) => $(id).setAttribute('aria-pressed', String(on))
-const demo = window.twkDemo
+const demo = window.peekDemo
 const token = demo ? '' : window.location.hash.slice(1)
 if (demo) $('openRepo').disabled = true
 const state = { tree:null, commit:null, logs:[], files:[], file:null, patch:null,
@@ -55,8 +55,8 @@ async function load(op, params, done, error) {
     if (demo) {
       result = await demo(args)
     } else {
-      const response = await fetch('/api', { method:'POST', headers:{ 'X-Twk':token }, body:JSON.stringify(args), signal:control.signal })
-      if (!response.ok && response.status === 403) throw new Error('Open the complete URL printed by twk.')
+      const response = await fetch('/api', { method:'POST', headers:{ 'X-Peek':token }, body:JSON.stringify(args), signal:control.signal })
+      if (!response.ok && response.status === 403) throw new Error('Open the complete URL printed by peek.')
       const body = await response.json()
       if (body.error) throw new Error(body.error)
       result = body.result
@@ -469,9 +469,9 @@ function step(n) {
 function theme(dark) {
   document.documentElement.classList.toggle('dark',dark)
   $('theme').innerHTML = icon(dark?'sun':'moon')
-  try { localStorage.setItem('twk-dark',String(dark)) } catch {}
+  try { localStorage.setItem('peek-dark',String(dark)) } catch {}
 }
-try { theme(localStorage.getItem('twk-dark') === 'true') } catch {}
+try { theme(localStorage.getItem('peek-dark') === 'true') } catch {}
 $('theme').onclick = () => theme(!document.documentElement.classList.contains('dark'))
 $('refresh').onclick = refresh
 $('keys').onclick = () => $('shortcuts').showModal()

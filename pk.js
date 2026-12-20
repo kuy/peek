@@ -6,7 +6,9 @@ import { workspace } from './workspace.js'
 import { handler } from './server.js'
 
 const args = process.argv.slice(2)
-const usage = `Usage: twk [--no-open] [path/to/repository]
+const usage = `peek — a read-only Git diff viewer
+
+Usage: pk [--no-open] [path/to/repository]
 
 Open a Git worktree in the default browser. Select a folder in the browser or pass a path.
 --no-open  Print the local URL without launching a browser.
@@ -35,7 +37,7 @@ try {
   server.on('error', err => { console.error(err.message); process.exitCode = 1 })
   server.listen(0, '127.0.0.1', () => {
     const url = 'http://127.0.0.1:' + server.address().port + '/#' + token
-    console.log('twk  ' + url + '   (Ctrl+C to stop)')
+    console.log('peek  ' + url + '   (Ctrl+C to stop)')
     if (!args.includes('--no-open')) openBrowser(url)
   })
 } catch (e) {

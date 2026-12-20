@@ -6,7 +6,7 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 
-const temp = realpathSync(mkdtempSync(join(tmpdir(),'twk-smoke-')))
+const temp = realpathSync(mkdtempSync(join(tmpdir(),'peek-smoke-')))
 const repo = join(temp,'repo with spaces')
 const executable = resolve(process.argv[2])
 let child
@@ -25,7 +25,7 @@ try {
   })
   const url = await started.promise
   const post = async args => {
-    const response = await fetch(url.origin+'/api',{method:'POST',headers:{'x-twk':url.hash.slice(1)},body:JSON.stringify(args)})
+    const response = await fetch(url.origin+'/api',{method:'POST',headers:{'x-peek':url.hash.slice(1)},body:JSON.stringify(args)})
     assert.equal(response.status,200)
     return (await response.json()).result
   }

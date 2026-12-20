@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { workspace } from '../workspace.js'
 
 test('browse folders outside Git, open a nested path, cancel a failed switch and change repositories',async t => {
-  const base = realpathSync(mkdtempSync(join(tmpdir(),'twk-picker-')))
+  const base = realpathSync(mkdtempSync(join(tmpdir(),'peek-picker-')))
   t.after(() => rmSync(base,{recursive:true,force:true}))
   const first = join(base,'テスト A'), second = join(base,'B')
   const env = {...process.env,GIT_CONFIG_GLOBAL:'/dev/null'}
