@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>twk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="openRepo" class="repo" title="Open repository (O)" aria-haspopup="dialog"><i data-icon="repo"></i><span id="name">Open repository</span><i data-icon="down"></i></button>
+  <nav id="tabs" aria-label="Worktrees"></nav>
+  <div class="actions">
+    <button id="refresh" title="Refresh (R)" data-icon="refresh"></button>
+    <button id="theme" title="Toggle theme" data-icon="moon"></button>
+    <button id="keys" title="Keyboard shortcuts (?)" data-icon="keyboard"></button>
+  </div>
+</header>
+<main>
+  <aside id="history">
+    <div class="heading"><i data-icon="history"></i>History<button id="find" title="Search commit messages" data-icon="search"></button></div>
+    <div id="searchBox" hidden><input type="search" placeholder="Search commits…" aria-label="Search commits" maxlength="256" id="search"></div>
+    <div id="timeline" class="scroll"></div>
+  </aside>
+  <section id="center">
+    <div class="heading filetitle">
+      <div id="path"></div>
+      <button id="copy" title="Copy file path" data-icon="copy" hidden></button>
+      <div id="stats"></div>
+    </div>
+    <div id="toolbar">
+      <div class="segments" aria-label="Layout">
+        <button id="unified" aria-pressed="true"><i data-icon="unified"></i>Unified</button>
+        <button id="split" aria-pressed="false"><i data-icon="split"></i>Split</button>
+      </div>
+      <div class="segments" aria-label="Highlighting">
+        <button id="line" aria-pressed="false">Line</button>
+        <button id="char" aria-pressed="true">Character</button>
+      </div>
+      <div id="nav"><span id="count"></span><button id="prev" title="Previous hunk ([)" data-icon="up"></button><button id="next" title="Next hunk (])" data-icon="down"></button></div>
+    </div>
+    <div class="scroll" id="diff" tabindex="0" aria-label="File diff"></div>
+  </section>
+  <aside id="files">
+    <div class="heading"><i data-icon="files"></i>Changes <span id="total" class="badge">0</span><button id="tree" data-icon="tree" title="Toggle tree view" aria-pressed="false"></button></div>
+    <div class="filter"><i data-icon="search"></i><input type="search" placeholder="Filter files…" aria-label="Filter files" id="filter"><kbd>/</kbd></div>
+    <div id="paths" class="scroll"></div>
+  </aside>
+</main>
+<footer><div id="branch"></div><span id="message" role="status"></span><div class="hints"><kbd>↑</kbd><kbd>↓</kbd> Files <kbd>[</kbd><kbd>]</kbd> Hunks <kbd>?</kbd> Shortcuts</div></footer>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <form id="repoForm">
+    <h2 id="pickerTitle">Open repository</h2>
+    <div class="location">
+      <button id="home" type="button" data-icon="home" title="Home directory"></button>
+      <button id="parent" type="button" data-icon="up" title="Parent directory"></button>
+      <input id="location" aria-label="Directory path" placeholder="~/Projects" spellcheck="false" autocomplete="off" required>
+      <button id="go" type="button">Go</button>
+    </div>
+    <div id="folders" aria-label="Folders"></div>
+    <div id="repoInfo" role="status"></div>
+    <div class="pickerActions">
+      <label><input type="checkbox" id="hiddenFolders"> Show hidden folders</label>
+      <button type="button" id="cancelPicker">Cancel</button>
+      <button type="submit" id="confirmRepo">Open repository</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="shortcuts"><button id="close" data-icon="x" title="Close"></button><h2>Keyboard shortcuts</h2>
+  <p>Open repository <span>O</span></p>
+  <p>Previous / next file <span>↑ &nbsp; ↓ &nbsp; or &nbsp; K &nbsp; J</span></p>
+  <p>Previous / next hunk <span>[ &nbsp; ]</span></p>
+  <p>Filter files <span>/</span></p><p>Return to working tree <span>W</span></p>
+  <p>Toggle split view <span>S</span></p><p>Toggle character diff <span>C</span></p>
+  <p>Refresh <span>R</span></p><p>Clear search / close <span>Esc</span></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
